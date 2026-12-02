@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CalcToon - AI Cartoon Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+</div>
+
+<header>
+  <h1><span>C</span><span>a</span><span>l</span><span>c</span><span>T</span><span>o</span><span>o</span><span>n</span></h1>
+  <div class="tools">
+    <button id="soundBtn" class="pill">🔊 Sound on</button>
+    <button id="themeBtn" class="pill">🌙 Night</button>
+  </div>
+</header>
+
+<main>
+  <section class="card buddy">
+    <div id="bubble" class="bubble" aria-live="polite">Hi! I am Beep. Press some buttons!</div>
+    <svg id="robot" class="happy" viewBox="0 0 200 210" role="img" aria-label="Beep the robot helper">
+      <line x1="100" y1="42" x2="100" y2="18" class="line"/>
+      <circle cx="100" cy="15" r="9" class="antenna"/>
+      <rect x="35" y="40" width="130" height="100" rx="34" class="head"/>
+      <rect x="50" y="56" width="100" height="68" rx="22" class="face"/>
+      <g class="eyes"><circle cx="78" cy="82" r="9"/><circle cx="122" cy="82" r="9"/></g>
+      <path class="mouth m-happy" d="M78 103 Q100 122 122 103"/>
+      <path class="mouth m-sad" d="M80 115 Q100 98 120 115"/>
+      <path class="mouth m-think" d="M84 109 L116 105"/>
+      <ellipse class="mouth m-talk" cx="100" cy="108" rx="13" ry="9"/>
+      <rect x="62" y="145" width="76" height="52" rx="18" class="head"/>
+      <circle cx="100" cy="171" r="11" class="antenna"/>
+      <path d="M62 158 Q35 165 32 188" class="line arm left"/>
+      <path d="M138 158 Q165 165 168 188" class="line arm right"/>
+    </svg>
+  </section>
+
+  <section class="card calc">
+    <div class="screen">
+      <input id="expr" type="text" inputmode="none" autocomplete="off" spellcheck="false" placeholder="0" aria-label="Expression">
+      <output id="result">= 0</output>
+    </div>
+    <div class="row">
+      <button id="sciBtn" class="pill">🔬 Scientific</button>
+      <button id="angleBtn" class="pill">DEG</button>
+    </div>
+    <div id="sciKeys" class="keys sci" hidden></div>
+    <div id="keys" class="keys"></div>
+  </section>
+
+  <section class="card panel">
+    <nav class="tabs">
+      <button data-tab="ai" class="active">🤖 Ask AI</button>
+      <button data-tab="steps">🪜 Steps</button>
+      <button data-tab="graph">📈 Graph</button>
+      <button data-tab="quiz">🎮 Quiz</button>
+      <button data-tab="history">📜 History</button>
+    </nav>
+
+    <div id="ai" class="tab active">
+      <div id="chat" class="chat"></div>
+      <form id="askForm" class="row">
+        <input id="question" placeholder="e.g. what is 15 percent of 800" aria-label="Question">
+        <button type="button" id="micBtn" class="pill" title="Speak">🎤</button>
+        <button class="pill go">Ask</button>
+      </form>
+      <details>
+        <summary>⚙️ Turn on online AI (Gemini)</summary>
+        <p>Without a key, Beep uses the built-in offline parser. The key stays only in this browser tab.</p>
+        <input id="apiKey" type="password" placeholder="Paste your Gemini API key" aria-label="API key">
+        <input id="model" value="gemini-3.8-flash" aria-label="Model name">
+      </details>
+    </div>
+
+    <div id="steps" class="tab"><ol id="stepList"><li>Solve something to see the steps.</li></ol></div>
+
+    <div id="graph" class="tab">
+      <form id="graphForm" class="row">
+        <label for="fx">y =</label><input id="fx" value="sin(x*40)*3">
+        <button class="pill go">Draw</button>
+      </form>
+      <canvas id="canvas" width="500" height="320"></canvas>
+    </div>
+
+    <div id="quiz" class="tab">
+      <p id="score">Score: 0 ⭐ Streak: 0 🔥</p>
+      <h2 id="quizQ">Ready?</h2>
+      <div id="options" class="options"></div>
+      <button id="nextQ" class="pill go">Start quiz</button>
+    </div>
+
+    <div id="history" class="tab">
+      <ul id="historyList"></ul>
+      <button id="clearHistory" class="pill">🗑️ Clear history</button>
+    </div>
+  </section>
+</main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+:root{--ink:#26214a;--card:#fffdf5;--sky:#8fd8ff;--grass:#9be27c;--num:#fff;--op:#ffb13b;--fn:#c7b6ff;--eq:#4fd67a;--del:#ff7a8a}
+body.night{--ink:#f3efff;--card:#2c2756;--sky:#14123a;--grass:#1f4b45;--num:#433c7a;--op:#c96f12;--fn:#6650b5;--eq:#21904a;--del:#b83d52}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;color:var(--ink);min-height:100vh;padding:16px;background:linear-gradient(var(--sky) 65%,var(--grass));transition:background .5s}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sun{position:absolute;top:30px;right:6%;width:80px;height:80px;border-radius:50%;background:#ffe14d;box-shadow:0 0 40px #ffe14d;animation:pulse 3s infinite}
+.night .sun{background:#eef;box-shadow:0 0 30px #aac}
+.cloud{position:absolute;width:130px;height:42px;border-radius:50px;background:#fff;opacity:.85;animation:drift 38s linear infinite}
+.cloud::before{content:"";position:absolute;width:65px;height:65px;border-radius:50%;background:inherit;top:-30px;left:30px}
+.c1{top:12%}.c2{top:42%;animation-duration:55s;animation-delay:-20s}.c3{top:70%;animation-duration:46s;animation-delay:-35s}
+.night .cloud{opacity:.12}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;max-width:1200px;margin:0 auto 16px}
+h1{font-size:2.6rem;-webkit-text-stroke:2px #26214a;color:#ffe14d;text-shadow:4px 4px 0 #26214a}
+h1 span{display:inline-block;animation:hop 2s infinite}
+h1 span:nth-child(2n){animation-delay:.2s}h1 span:nth-child(3n){animation-delay:.4s}
+main{display:grid;grid-template-columns:250px minmax(0,1fr) minmax(0,1.1fr);gap:18px;max-width:1200px;margin:auto;align-items:start}
+.card{background:var(--card);border:4px solid #26214a;border-radius:28px;box-shadow:8px 8px 0 #26214a55;padding:16px;animation:pop .5s}
+.buddy{text-align:center}
+.bubble{position:relative;border:3px solid #26214a;border-radius:20px;background:#fff;color:#26214a;padding:12px;min-height:76px;margin-bottom:18px;overflow-wrap:anywhere}
+.bubble::after{content:"▼";position:absolute;bottom:-20px;left:46%;color:#26214a}
+#robot{width:100%;max-width:200px;animation:float 3s ease-in-out infinite}
+.head{fill:#5cc8d7;stroke:#26214a;stroke-width:4}.face{fill:#fff;stroke:#26214a;stroke-width:3}
+.antenna{fill:#ff6b81;stroke:#26214a;stroke-width:3;animation:pulse 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.line{stroke:#26214a;stroke-width:6;fill:none;stroke-linecap:round}
+.eyes{fill:#26214a;animation:blink 4s infinite;transform-origin:100px 82px}
+.mouth{display:none;fill:none;stroke:#26214a;stroke-width:5;stroke-linecap:round}
+.happy .m-happy,.sad .m-sad,.thinking .m-think,.talking .m-talk{display:block}
+.talking .m-talk{fill:#ff6b81;animation:talk .25s infinite alternate;transform-origin:100px 108px}
+.thinking .antenna{animation-duration:.3s}
+#robot.sad{animation:shake .3s 3}
+.happy .arm.right{animation:wave 1s ease-in-out 3;transform-origin:138px 158px}
+.screen{background:#d9ffe9;color:#173b2b;border:4px solid #26214a;border-radius:18px;padding:10px;text-align:right}
+#expr{width:100%;border:0;background:transparent;font:inherit;font-size:1.5rem;text-align:right;color:inherit;outline:0}
+#result{display:block;font-size:2.1rem;font-weight:bold;overflow-wrap:anywhere}
+#result.bump{animation:pop .4s}
+.row{display:flex;gap:8px;margin:10px 0;align-items:center}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keys.sci{grid-template-columns:repeat(5,1fr);margin-bottom:12px}
+button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid #26214a;border-radius:16px;background:var(--num);box-shadow:0 5px 0 #26214a;transition:transform .1s}
+button:hover{transform:translateY(-2px) rotate(-2deg)}
+button:active,button.pressed{transform:translateY(5px) scale(.94);box-shadow:none}
+.keys button{padding:14px 0;font-size:1.35rem}
+.keys.sci button{padding:7px 0;font-size:1rem}
+.op{background:var(--op)}.fn{background:var(--fn)}.eq{background:var(--eq)}.del{background:var(--del)}
+.zero{grid-column:span 2}
+.pill{padding:7px 12px;background:var(--fn)}.go{background:var(--eq)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{padding:6px 9px;font-size:.85rem}.tabs .active{background:var(--op)}
+.tab{display:none}.tab.active{display:block;animation:pop .3s}
+input{font:inherit;padding:8px;border:3px solid #26214a;border-radius:12px;background:#fff;color:#26214a;min-width:0}
+.row input{flex:1}
+details input{width:100%;margin-top:8px}details p{font-size:.85rem;margin-top:6px}
+.chat{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px}
+.msg{padding:9px 12px;border-radius:16px;border:2px solid #26214a;max-width:90%;color:#26214a;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .3s}
+.me{align-self:flex-end;background:#ffe6a7}.bot{align-self:flex-start;background:#d6f3ff}
+ol,ul{padding-left:22px;max-height:340px;overflow-y:auto}
+li{margin:6px 0;animation:slide .4s backwards;overflow-wrap:anywhere}
+#historyList li{cursor:pointer}
+#canvas{width:100%;background:#fff;border:3px solid #26214a;border-radius:16px}
+#quiz{text-align:center}#quizQ{font-size:2rem;margin:16px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.options button{padding:14px;font-size:1.3rem}.options .right{background:var(--eq)}.options .wrong{background:var(--del);animation:shake .3s 2}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes drift{from{left:-180px}to{left:110%}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes hop{10%{transform:translateY(-9px) rotate(6deg)}20%{transform:none}}
+@keyframes pulse{50%{transform:scale(1.15)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes talk{to{transform:scaleY(.35)}}
+@keyframes wave{50%{transform:rotate(-65deg)}}
+@keyframes shake{25%{translate:-8px 0}75%{translate:8px 0}}
+@keyframes pop{from{transform:scale(.85);opacity:.3}60%{transform:scale(1.03)}}
+@keyframes slide{from{opacity:0;transform:translateX(-25px)}}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr}.buddy{grid-column:1/-1}}
+@media(max-width:680px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
